@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./src/prop_quant_desk/guard/**)",
+      "Write(./src/prop_quant_desk/guard/**)",
+      "Edit(./guard/**)",
+      "Write(./guard/**)",
+      "Read(./guard/.env)",
+      "Read(./guard/*.pwd)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Agent(fork)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "env": {
+    "CLAUDE_CODE_FORK_SUBAGENT": "0"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py"],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

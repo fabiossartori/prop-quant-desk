@@ -1,0 +1,1 @@
+id;date;symbol;timeframe;core_rule;status;train_sharpe;holdout_sharpe;train_max_dd;holdout_max_dd;violated_rules;notes
