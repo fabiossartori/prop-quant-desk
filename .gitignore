@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & credentials
+.env
+*.env
+*.pwd
+guard/.env
+
+# Local runtime state & generated data
+guard/risk_state.json
+data/train/*.csv
+data/holdout/*.csv
+data/raw/*.csv
+promoted_presets/
+logs/
+research/*.md
+!.gitkeep
